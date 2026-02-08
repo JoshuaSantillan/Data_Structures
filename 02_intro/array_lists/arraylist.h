@@ -1,3 +1,6 @@
+#ifndef ARRAYLIST_H
+#define ARRAYLIST_H
+
 #include<cstddef>
 #include<iostream>
 #include<string>
@@ -34,6 +37,8 @@ class ArrayList{
             delete[] data;
         }
 
+        // add copy constructor
+        
         bool insert(const T& element,const int index){
             if(index > capacity)
                 return false; 
@@ -73,7 +78,7 @@ class ArrayList{
             return true;
         }
         void pop_back(){
-            if(capacity <= 0) return;
+            if(capacity == 0) return;
             capacity--;
         }
         bool find(const T& data){
@@ -87,6 +92,10 @@ class ArrayList{
             return capacity;
         }
 
+        bool empty() const{
+            return size() == 0;
+        }
+        
     // overload operators
         T& operator[](size_t index){
             return data[index];
@@ -96,14 +105,21 @@ class ArrayList{
             return data[index];
         }
 
+    // TODO
+    // Add front(), top(), prefixSum(), clear etc
+    
     void print() const{
         for(const auto &ele : *this){
-            cout << ele << endl;
+            cout << ele << " ";
         }
+        cout << endl;
     }
+
     // iterators
     T* begin() { return data;}
     T* end() { return data + capacity; }
     const T* begin() const { return data;}
     const T* end() const { return data + capacity; }
 };
+
+#endif

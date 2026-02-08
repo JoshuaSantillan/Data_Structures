@@ -6,6 +6,7 @@
 #include <optional>
 #include <sstream>
 
+using namespace std;
 class Testable {
 protected:
     size_t count;
